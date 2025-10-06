@@ -1,0 +1,158 @@
+<!-- 咖啡店小程序首页 -->
+<view class="container">
+  
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input">
+      <icon class="search-icon" type="search" size="16" color="#999"></icon>
+      <input placeholder="搜索您喜欢的咖啡..." placeholder-class="search-placeholder" />
+    </view>
+    <view class="location">
+      <icon type="success" size="16" color="#8B4513"></icon>
+      <text class="location-text">当前门店</text>
+    </view>
+  </view>
+
+  <!-- 轮播图 -->
+  <view class="banner-section">
+    <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="{{3000}}" duration="{{500}}" circular="{{true}}">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <image class="banner-image" src="{{item.imageUrl}}" mode="aspectFill"></image>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 分类导航 -->
+  <view class="category-section">
+    <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="onCategoryTap" data-id="{{item.id}}">
+      <view class="category-icon-box">
+        <image class="category-icon" src="{{item.icon}}" mode="aspectFit"></image>
+      </view>
+      <text class="category-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 优惠活动 -->
+  <view class="promotion-section" wx:if="{{promotion}}">
+    <view class="promotion-card" bindtap="onPromotionTap">
+      <view class="promotion-left">
+        <view class="promotion-tag">限时优惠</view>
+        <text class="promotion-title">{{promotion.title}}</text>
+        <text class="promotion-desc">{{promotion.description}}</text>
+      </view>
+      <view class="promotion-right">
+        <image class="promotion-image" src="{{promotion.imageUrl}}" mode="aspectFill"></image>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日推荐 -->
+  <view class="recommend-section">
+    <view class="section-header">
+      <view class="header-left">
+        <text class="section-title">今日推荐</text>
+        <text class="section-subtitle">Daily Picks</text>
+      </view>
+      <view class="header-right" bindtap="onViewMore" data-type="recommend">
+        <text class="more-text">更多</text>
+        <icon class="more-icon" type="info" size="12" color="#999"></icon>
+      </view>
+    </view>
+    <scroll-view class="recommend-scroll" scroll-x="{{true}}" show-scrollbar="{{false}}">
+      <view class="recommend-list">
+        <view class="recommend-item" wx:for="{{recommendList}}" wx:key="id" bindtap="onProductTap" data-id="{{item.id}}">
+          <image class="recommend-image" src="{{item.imageUrl}}" mode="aspectFill"></image>
+          <view class="recommend-info">
+            <text class="recommend-name">{{item.name}}</text>
+            <view class="recommend-tags">
+              <text class="tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+            </view>
+            <view class="recommend-bottom">
+              <view class="price-box">
+                <text class="price-symbol">¥</text>
+                <text class="price-num">{{item.price}}</text>
+                <text class="price-original" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
+              </view>
+              <view class="add-cart-btn">
+                <icon type="success_circle" size="20" color="#8B4513"></icon>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 热门咖啡 -->
+  <view class="product-section">
+    <view class="section-header">
+      <view class="header-left">
+        <text class="section-title">热门咖啡</text>
+        <text class="section-subtitle">Hot Selling</text>
+      </view>
+      <view class="header-right" bindtap="onViewMore" data-type="hot">
+        <text class="more-text">查看全部</text>
+        <icon class="more-icon" type="info" size="12" color="#999"></icon>
+      </view>
+    </view>
+    <view class="product-grid">
+      <view class="product-item" wx:for="{{productList}}" wx:key="id" bindtap="onProductTap" data-id="{{item.id}}">
+        <view class="product-image-box">
+          <image class="product-image" src="{{item.imageUrl}}" mode="aspectFill"></image>
+          <view class="hot-badge" wx:if="{{item.isHot}}">HOT</view>
+          <view class="new-badge" wx:if="{{item.isNew}}">NEW</view>
+        </view>
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-desc">{{item.description}}</text>
+          <view class="product-rating">
+            <view class="stars">
+              <text class="star" wx:for="{{5}}" wx:key="*this">★</text>
+            </view>
+            <text class="rating-text">{{item.rating}} ({{item.salesCount}})</text>
+          </view>
+          <view class="product-bottom">
+            <view class="price-box">
+              <text class="price-symbol">¥</text>
+              <text class="price-num">{{item.price}}</text>
+            </view>
+            <view class="add-cart-btn">+</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 店铺信息 -->
+  <view class="shop-info-section">
+    <view class="shop-info-card">
+      <view class="shop-header">
+        <image class="shop-logo" src="/images/logo.png" mode="aspectFill"></image>
+        <view class="shop-detail">
+          <text class="shop-name">星巴克咖啡</text>
+          <text class="shop-slogan">Coffee & More</text>
+        </view>
+      </view>
+      <view class="shop-stats">
+        <view class="stat-item">
+          <text class="stat-num">4.8</text>
+          <text class="stat-label">评分</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-num">1000+</text>
+          <text class="stat-label">月售</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-num">30分钟</text>
+          <text class="stat-label">配送</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view class="bottom-placeholder"></view>
+
+</view>
